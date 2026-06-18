@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>app</title>
+<title>Quiz</title>
 
 <style>
 
 body{
-  font-family: Arial, sans-serif;
+  font-family: Arial,sans-serif;
   background:black;
   color:white;
   display:flex;
@@ -32,39 +32,6 @@ body{
   margin-bottom:30px;
 }
 
-.options{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-
-.option{
-  padding:18px 10px;
-  background:#222;
-  border-radius:12px;
-  cursor:pointer;
-  border:1px solid #555;
-  font-size:clamp(16px,4vw,20px);
-  transition:0.2s;
-}
-
-.option:hover{
-  background:#333;
-}
-
-.correct{
-  background:#4CAF50;
-}
-
-.wrong{
-  background:#f44336;
-}
-
-.result{
-  font-size:28px;
-  margin-top:25px;
-}
-
 button{
   padding:12px 22px;
   font-size:16px;
@@ -73,11 +40,42 @@ button{
   cursor:pointer;
   background:#555;
   color:white;
-  margin-bottom:25px;
+  margin:5px;
 }
 
 button:hover{
   background:#777;
+}
+
+.result{
+  font-size:28px;
+  margin-top:25px;
+}
+
+#answerInput{
+  width:100%;
+  padding:16px;
+  border-radius:12px;
+  border:1px solid #555;
+  background:#222;
+  color:white;
+  font-size:20px;
+  box-sizing:border-box;
+  margin-bottom:12px;
+}
+
+select{
+  padding:12px;
+  border-radius:10px;
+  font-size:18px;
+  background:#222;
+  color:white;
+  border:1px solid #555;
+  width:250px;
+}
+
+.correct{
+  color:#4CAF50;
 }
 
 .hidden{
@@ -89,725 +87,263 @@ button:hover{
 
 <body>
 
-<button id="reverseBtn">Odwróć</button>
+<div id="basketSelect">
+  <h2>Wybierz koszyk</h2>
 
-<div id="quiz">
+  <select id="basketList">
+    <option value="">-- wybierz koszyk --</option>
+  </select>
+
+  <br><br>
+
+  <button id="startBtn">Start</button>
+</div>
+
+<div id="quiz" class="hidden">
+
   <div class="question" id="question"></div>
-  <div class="options" id="options"></div>
+
+  <div id="answerBox">
+    <input
+      type="text"
+      id="answerInput"
+      placeholder="Wpisz odpowiedź"
+    >
+
+    <button id="checkBtn">
+      Sprawdź
+    </button>
+  </div>
+
 </div>
 
 <div class="result" id="result"></div>
 
 <script>
 
-let quizData = [
-{english:"would",polish:"by"},
-{english:"into",polish:"do (wnętrza)"},
-{english:"through",polish:"przez"},
-{english:"state",polish:"stan / państwo / stwierdzać"},
-{english:"same",polish:"ten sam"},
-{english:"such",polish:"taki"},
-{english:"fact",polish:"fakt"},
-{english:"away",polish:"z dala"},
-{english:"actually",polish:"właściwie / tak naprawdę"},
-{english:"side",polish:"strona"},
-{english:"yet",polish:"jeszcze / jednak"},
-{english:"however",polish:"jednak / jednakże"},
-{english:"least",polish:"najmniej"},
-{english:"already",polish:"już"},
-{english:"stand",polish:"stać / znosić"},
-{english:"set",polish:"ustawić / zestaw"},
-{english:"lead",polish:"prowadzić"},
-{english:"whether",polish:"czy"},
-{english:"able",polish:"zdolny"},
-{english:"else",polish:"inny"},
-{english:"several",polish:"kilka"},
-{english:"court",polish:"sąd"},
-{english:"within",polish:"w obrębie"},
-{english:"process",polish:"proces"},
-{english:"across",polish:"przez / w poprzek"},
-{english:"serve",polish:"służyć / obsługiwać"},
-{english:"although",polish:"chociaż"},
-{english:"force",polish:"siła / zmuszać"},
-{english:"require",polish:"wymagać"},
-{english:"pass",polish:"przechodzić / zdać"},
-{english:"pick",polish:"wybierać"},
-{english:"reach",polish:"osiągnąć"},
-{english:"remain",polish:"pozostawać"},
-{english:"themselves",polish:"sami siebie"},
-{english:"especially",polish:"szczególnie"},
-{english:"development",polish:"rozwój"},
-{english:"role",polish:"rola"},
-{english:"effort",polish:"wysiłek"},
-{english:"quite",polish:"całkiem"},
-{english:"along",polish:"wzdłuż / razem"},
-{english:"either",polish:"albo / też"},
-{english:"toward",polish:"w kierunku"},
-{english:"return",polish:"wracać / zwrot"},
-{english:"major",polish:"główny"},
-{english:"practice",polish:"praktyka"},
-{english:"yourself",polish:"siebie"},
-{english:"carry",polish:"nosić / przenosić"},
-{english:"matter",polish:"sprawa / mieć znaczenie"},
-{english:"society",polish:"społeczeństwo"},
-{english:"miss",polish:"tęsknić / przegapić"},
-{english:"evidence",polish:"dowód"},
-{english:"term",polish:"termin / kadencja"},
-{english:"ground",polish:"ziemia / grunt"},
-{english:"itself",polish:"samo"},
-{english:"certain",polish:"pewny"},
-{english:"whatever",polish:"cokolwiek"},
-{english:"throw",polish:"rzucać"},
-{english:"recent",polish:"niedawny"},
-{english:"opportunity",polish:"okazja"},
-{english:"character",polish:"charakter / postać"},
-{english:"likely",polish:"prawdopodobny"},
-{english:"figure",polish:"liczba / postać"},
-{english:"upon",polish:"na / przy"},
-{english:"certainly",polish:"na pewno"},
-{english:"per",polish:"na"},
-{english:"private",polish:"prywatny"},
-{english:"involve",polish:"obejmować"},
-{english:"seek",polish:"szukać"},
-{english:"store",polish:"sklep / przechowywać"},
-{english:"defense",polish:"obrona"},
-{english:"recently",polish:"niedawno"},
-{english:"fail",polish:"zawieść / nie udać się"},
-{english:"statement",polish:"oświadczenie"},
-{english:"entire",polish:"cały"},
-{english:"bit",polish:"kawałek / trochę"},
-{english:"mention",polish:"wspominać"},
-{english:"thus",polish:"w ten sposób"},
-{english:"section",polish:"sekcja"},
-{english:"approach",polish:"podejście"},
-{english:"resource",polish:"zasób"},
-{english:"prove",polish:"udowodnić"},
-{english:"sort",polish:"sortować / rodzaj"},
-{english:"rather",polish:"raczej"},
-{english:"hang",polish:"wisieć"},
-{english:"despite",polish:"pomimo"},
-{english:"occur",polish:"występować"},
-{english:"beyond",polish:"poza"},
-{english:"recognize",polish:"rozpoznawać"},
-{english:"et",polish:"i"},
-{english:"clearly",polish:"wyraźnie"},
-{english:"property",polish:"własność"},
-{english:"lay",polish:"kłaść"},
-{english:"indicate",polish:"wskazywać"},
-{english:"committee",polish:"komisja"},
-{english:"supposed",polish:"rzekomy / przypuszczalny"},
-{english:"particularly",polish:"szczególnie"},
-{english:"purpose",polish:"cel"},
-{english:"release",polish:"uwolnić / wydać"},
-{english:"fund",polish:"fundusz"},
-{english:"specific",polish:"konkretny"},
-{english:"justice",polish:"sprawiedliwość"},
-{english:"various",polish:"różne"},
-{english:"notice",polish:"zauważyć / ogłoszenie"},
-{english:"detail",polish:"szczegół"},
-{english:"affect",polish:"wpływać"},
-{english:"anyway",polish:"w każdym razie"},
-{english:"charge",polish:"opłata / oskarżyć"},
-{english:"indeed",polish:"rzeczywiście"},
-{english:"necessary",polish:"konieczny"},
-{english:"reveal",polish:"ujawniać"},
-{english:"review",polish:"recenzja / przegląd"},
-{english:"association",polish:"stowarzyszenie"},
-{english:"relate",polish:"odnosić się"},
-{english:"particular",polish:"szczególny"},
-{english:"trial",polish:"proces (sądowy)"},
-{english:"citizen",polish:"obywatel"},
-{english:"establish",polish:"ustanowić"},
-{english:"executive",polish:"wykonawczy / dyrektor"},
-{english:"stick",polish:"kij / trzymać się"},
-{english:"ahead",polish:"przed / naprzód"},
-{english:"maintain",polish:"utrzymywać"},
-{english:"majority",polish:"większość"},
-{english:"therefore",polish:"dlatego"},
-{english:"shall",polish:"będę / ma"},
-{english:"attorney",polish:"prawnik"},
-{english:"nor",polish:"ani"},
-{english:"born",polish:"urodzony"},
-{english:"onto",polish:"na"},
-{english:"throughout",polish:"przez cały czas"},
-{english:"shut",polish:"zamknąć"},
-{english:"hide",polish:"ukrywać"},
-{english:"obviously",polish:"oczywiście"},
-{english:"refer",polish:"odnosić się"},
-{english:"audience",polish:"publiczność"},
-{english:"whom",polish:"kogo"},
-{english:"hall",polish:"sala"},
-{english:"civil",polish:"cywilny"},
-{english:"yard",polish:"podwórko"},
-{english:"tend",polish:"mieć tendencję"},
-{english:"eventually",polish:"ostatecznie"},
-{english:"institution",polish:"instytucja"},
-{english:"faith",polish:"wiara"},
-{english:"reflect",polish:"odzwierciedlać"},
-{english:"folk",polish:"ludzie"},
-{english:"surface",polish:"powierzchnia"},
-{english:"council",polish:"rada"},
-{english:"firm",polish:"firma / stanowczy"},
-{english:"immediately",polish:"natychmiast"},
-{english:"define",polish:"definiować"},
-{english:"handle",polish:"radzić sobie"},
-{english:"lack",polish:"brak"},
-{english:"announce",polish:"ogłaszać"},
-{english:"journal",polish:"dziennik"},
-{english:"collection",polish:"kolekcja"},
-{english:"governor",polish:"gubernator"},
-{english:"editor",polish:"redaktor"},
-{english:"willing",polish:"chętny"},
-{english:"attend",polish:"uczestniczyć"},
-{english:"due",polish:"należny / z powodu"},
-{english:"generally",polish:"ogólnie"},
-{english:"strike",polish:"strajk / uderzyć"},
-{english:"spot",polish:"miejsce"},
-{english:"encourage",polish:"zachęcać"},
-{english:"labor",polish:"praca"},
-{english:"species",polish:"gatunek"},
-{english:"involved",polish:"zaangażowany"},
-{english:"path",polish:"ścieżka"},
-{english:"concerned",polish:"zaniepokojony / dotyczy"},
-{english:"conduct",polish:"prowadzić / zachowanie"},
-{english:"attempt",polish:"próba"},
-{english:"refuse",polish:"odmawiać"},
-{english:"introduce",polish:"wprowadzać"},
-{english:"roll",polish:"toczyć / rolka"},
-{english:"principle",polish:"zasada"},
-{english:"promote",polish:"promować"},
-{english:"otherwise",polish:"inaczej"},
-{english:"advantage",polish:"zaleta"},
-{english:"basis",polish:"podstawa"},
-{english:"survey",polish:"ankieta"},
-{english:"associate",polish:"kojarzyć"},
-{english:"vision",polish:"wizja"},
-{english:"apparently",polish:"najwyraźniej"},
-{english:"totally",polish:"całkowicie"},
-{english:"collect",polish:"zbierać"},
-{english:"contribute",polish:"przyczyniać się"},
-{english:"newspaper",polish:"gazeta"},
-{english:"variety",polish:"różnorodność"},
-{english:"presence",polish:"obecność"},
-{english:"stare",polish:"gapić się"},
-{english:"appreciate",polish:"doceniać"},
-{english:"observe",polish:"obserwować"},
-{english:"apartment",polish:"mieszkanie"},
-{english:"terms",polish:"warunki"},
-{english:"attitude",polish:"nastawienie"},
-{english:"deny",polish:"zaprzeczać"},
-{english:"recall",polish:"przypominać sobie"},
-{english:"aspect",polish:"aspekt"},
-{english:"lots",polish:"dużo"},
-{english:"aware",polish:"świadomy"},
-{english:"facility",polish:"obiekt / umiejętność"},
-{english:"poll",polish:"sondaż"},
-{english:"settle",polish:"osiedlić się"},
-{english:"operate",polish:"działać / operować"},
-{english:"injury",polish:"uraz"},
-{english:"grade",polish:"ocena"},
-{english:"outcome",polish:"wynik"},
-{english:"troop",polish:"oddział"},
-{english:"spread",polish:"rozprzestrzeniać"},
-{english:"wave",polish:"fala"},
-{english:"primary",polish:"podstawowy"},
-{english:"affair",polish:"sprawa"},
-{english:"towards",polish:"w kierunku"},
-{english:"ensure",polish:"zapewnić"},
-{english:"expression",polish:"wyrażenie"},
-{english:"intend",polish:"zamierzać"},
-{english:"somehow",polish:"jakoś"},
-{english:"gather",polish:"zbierać"},
-{english:"appropriate",polish:"odpowiedni"},
-{english:"youth",polish:"młodzież"},
-{english:"weather",polish:"pogoda"},
-{english:"novel",polish:"powieść"},
-{english:"obvious",polish:"oczywisty"},
-{english:"explore",polish:"badać"},
-{english:"extend",polish:"rozszerzać"},
-{english:"bay",polish:"zatoka"},
-{english:"tie",polish:"wiązać / remis"},
-{english:"obtain",polish:"uzyskać"},
-{english:"broad",polish:"szeroki"},
-{english:"assessment",polish:"ocena"},
-{english:"defend",polish:"bronić"},
-{english:"pound",polish:"funt / uderzać"},
-{english:"slightly",polish:"lekko"},
-{english:"ourselves",polish:"sami siebie"},
-{english:"consequence",polish:"konsekwencja"},
-{english:"unique",polish:"unikalny"},
-{english:"bottom",polish:"dół"},
-{english:"excuse",polish:"wymówka"},
-{english:"familiar",polish:"znajomy"},
-{english:"reference",polish:"odniesienie"},
-{english:"emerge",polish:"wyłaniać się"},
-{english:"desire",polish:"pragnienie"},
-{english:"emergency",polish:"nagły wypadek"},
-{english:"french",polish:"francuski"},
-{english:"combine",polish:"łączyć"},
-{english:"abuse",polish:"nadużycie"},
-{english:"grand",polish:"wielki"},
-{english:"insist",polish:"nalegać"},
-{english:"supreme",polish:"najwyższy"},
-{english:"expand",polish:"rozszerzać"},
-{english:"launch",polish:"uruchomić"},
-{english:"core",polish:"rdzeń"},
-{english:"relatively",polish:"względnie"},
-{english:"complex",polish:"złożony"},
-{english:"except",polish:"oprócz"},
-{english:"mayor",polish:"burmistrz"},
-{english:"capture",polish:"schwytać"},
-{english:"adopt",polish:"adoptować / przyjąć"},
-{english:"luck",polish:"szczęście"},
-{english:"via",polish:"przez"},
-{english:"panel",polish:"panel"},
-{english:"ultimately",polish:"ostatecznie"},
-{english:"theme",polish:"temat"},
-{english:"pool",polish:"basen / pula"},
-{english:"plenty",polish:"dużo"},
-{english:"afford",polish:"pozwolić sobie"},
-{english:"conservative",polish:"konserwatywny"},
-{english:"chairman",polish:"przewodniczący"},
-{english:"acknowledge",polish:"uznać"},
-{english:"coverage",polish:"relacja / zasięg"},
-{english:"crew",polish:"załoga"},
-{english:"locate",polish:"zlokalizować"},
-{english:"lip",polish:"warga"},
-{english:"lean",polish:"pochylać się"},
-{english:"zone",polish:"strefa"},
-{english:"minority",polish:"mniejszość"},
-{english:"sight",polish:"widok"},
-{english:"host",polish:"gospodarz"},
-{english:"grant",polish:"przyznać"},
-{english:"circumstance",polish:"okoliczność"},
-{english:"domestic",polish:"krajowy"},
-{english:"neither",polish:"ani jeden, ani drugi"},
-{english:"surround",polish:"otaczać"},
-{english:"manner",polish:"sposób"},
-{english:"massive",polish:"ogromny"},
-{english:"propose",polish:"proponować"},
-{english:"rely",polish:"polegać"},
-{english:"sentence",polish:"zdanie / wyrok"},
-{english:"appearance",polish:"wygląd"},
-{english:"regarding",polish:"odnośnie"},
-{english:"mark",polish:"znak / ocena"},
-{english:"significantly",polish:"znacząco"},
-{english:"self",polish:"siebie"},
-{english:"suppose",polish:"przypuszczać"},
-{english:"valley",polish:"dolina"},
-{english:"commitment",polish:"zobowiązanie"},
-{english:"prime",polish:"główny"},
-{english:"urban",polish:"miejski"},
-{english:"internal",polish:"wewnętrzny"},
-{english:"bother",polish:"przeszkadzać"},
-{english:"proposal",polish:"propozycja"},
-{english:"variable",polish:"zmienny"},
-{english:"convention",polish:"konwencja"},
-{english:"root",polish:"korzeń"},
-{english:"conclude",polish:"zakończyć"},
-{english:"witness",polish:"świadek"},
-{english:"amendment",polish:"poprawka"},
-{english:"extent",polish:"zakres"},
-{english:"nod",polish:"kiwać głową"},
-{english:"accuse",polish:"oskarżać"},
-{english:"bunch",polish:"grupa"},
-{english:"cite",polish:"cytować"},
-{english:"contribution",polish:"wkład"},
-{english:"leaf",polish:"liść"},
-{english:"pursue",polish:"dążyć"},
-{english:"overall",polish:"ogólny"},
-{english:"gene",polish:"gen"},
-{english:"aid",polish:"pomoc"},
-{english:"notion",polish:"pojęcie"},
-{english:"explanation",polish:"wyjaśnienie"},
-{english:"expose",polish:"ujawniać"},
-{english:"convince",polish:"przekonać"},
-{english:"estate",polish:"majątek"},
-{english:"initial",polish:"początkowy"},
-{english:"bond",polish:"więź / obligacja"},
-{english:"improvement",polish:"poprawa"},
-{english:"ought",polish:"powinien"},
-{english:"trail",polish:"szlak"},
-{english:"funding",polish:"finansowanie"},
-{english:"meanwhile",polish:"w międzyczasie"},
-{english:"barely",polish:"ledwo"},
-{english:"motion",polish:"ruch"},
-{english:"essential",polish:"niezbędny"},
-{english:"apart",polish:"osobno"},
-{english:"slip",polish:"poślizgnąć się"},
-{english:"thick",polish:"gruby"},
-{english:"inspire",polish:"inspirować"},
-{english:"aim",polish:"celować / cel"},
-{english:"visitor",polish:"odwiedzający"},
-{english:"cast",polish:"rzucać / obsada"},
-{english:"regime",polish:"reżim"},
-{english:"merely",polish:"jedynie"},
-{english:"route",polish:"trasa"},
-{english:"solid",polish:"solidny"},
-{english:"branch",polish:"gałąź / oddział"},
-{english:"somewhat",polish:"nieco"},
-{english:"aside",polish:"na bok"},
-{english:"prayer",polish:"modlitwa"},
-{english:"appeal",polish:"apel"},
-{english:"quote",polish:"cytat"},
-{english:"enable",polish:"umożliwiać"},
-{english:"oppose",polish:"sprzeciwiać się"},
-{english:"asset",polish:"zasób"},
-{english:"decline",polish:"spadek / odmawiać"},
-{english:"attract",polish:"przyciągać"},
-{english:"relief",polish:"ulga"},
-{english:"literally",polish:"dosłownie"},
-{english:"vast",polish:"ogromny"},
-{english:"consistent",polish:"konsekwentny"},
-{english:"enforcement",polish:"egzekwowanie"},
-{english:"expense",polish:"wydatek"},
-{english:"exposure",polish:"ekspozycja"},
-{english:"priority",polish:"priorytet"},
-{english:"soil",polish:"gleba"},
-{english:"journey",polish:"podróż"},
-{english:"relevant",polish:"istotny"},
-{english:"schedule",polish:"harmonogram"},
-{english:"tone",polish:"ton"},
-{english:"disagree",polish:"nie zgadzać się"},
-{english:"characteristic",polish:"cecha"},
-{english:"regard",polish:"uważać / szacunek"},
-{english:"dude",polish:"koleś"},
-{english:"upper",polish:"górny"},
-{english:"wrap",polish:"owijać"},
-{english:"rush",polish:"pośpiech"},
-{english:"whenever",polish:"kiedykolwiek"},
-{english:"essentially",polish:"zasadniczo"},
-{english:"phase",polish:"faza"},
-{english:"recover",polish:"odzyskać"},
-{english:"faculty",polish:"wydział / zdolność"},
-{english:"offense",polish:"obraza / przestępstwo"},
-{english:"landscape",polish:"krajobraz"},
-{english:"deeply",polish:"głęboko"},
-{english:"transition",polish:"przejście"},
-{english:"fairly",polish:"dość"},
-{english:"pour",polish:"nalewać"},
-{english:"unable",polish:"niezdolny"},
-{english:"acquire",polish:"nabyć"},
-{english:"complaint",polish:"skarga"},
-{english:"capable",polish:"zdolny"},
-{english:"pretend",polish:"udawać"},
-{english:"philosophy",polish:"filozofia"},
-{english:"wealth",polish:"bogactwo"},
-{english:"welfare",polish:"dobrobyt"},
-{english:"poverty",polish:"ubóstwo"},
-{english:"prosecutor",polish:"prokurator"},
-{english:"evaluate",polish:"oceniać"},
-{english:"buck",polish:"dolar / kozioł / sprzeciwiać się"},
-{english:"round",polish:"okrągły / runda"},
-{english:"pack",polish:"pakować / paczka"},
-{english:"disorder",polish:"zaburzenie / nieporządek"},
-{english:"creature",polish:"stworzenie"},
-{english:"closely",polish:"ściśle / uważnie"},
-{english:"industrial",polish:"przemysłowy"},
-{english:"housing",polish:"mieszkalnictwo"},
-{english:"regardless",polish:"niezależnie"},
-{english:"numerous",polish:"liczne"},
-{english:"dozen",polish:"tuzin"},
-{english:"pop",polish:"wyskoczyć / muzyka pop"},
-{english:"exception",polish:"wyjątek"},
-{english:"commander",polish:"dowódca"},
-{english:"vice",polish:"wada / występek / zastępca"},
-{english:"fellow",polish:"kolega / facet"},
-{english:"tale",polish:"opowieść"},
-{english:"liberty",polish:"wolność"},
-{english:"beneath",polish:"pod"},
-{english:"stir",polish:"mieszać / poruszyć"},
-{english:"passage",polish:"przejście / fragment"},
-{english:"emphasize",polish:"podkreślać"},
-{english:"cable",polish:"kabel"},
-{english:"square",polish:"kwadrat / plac"},
-{english:"recipe",polish:"przepis"},
-{english:"beside",polish:"obok"},
-{english:"accomplish",polish:"osiągnąć"},
-{english:"habit",polish:"nawyk"},
-{english:"consist",polish:"składać się"},
-{english:"surely",polish:"na pewno"},
-{english:"proof",polish:"dowód"},
-{english:"immediate",polish:"natychmiastowy"},
-{english:"sin",polish:"grzech"},
-{english:"unusual",polish:"niezwykły"},
-{english:"bury",polish:"chować (np. zmarłego)"},
-{english:"contemporary",polish:"współczesny"},
-{english:"rural",polish:"wiejski"},
-{english:"wage",polish:"płaca"},
-{english:"severe",polish:"poważny / surowy"},
-{english:"brief",polish:"krótki"},
-{english:"assist",polish:"pomagać"},
-{english:"constant",polish:"stały"},
-{english:"shout",polish:"krzyczeć"},
-{english:"teaspoon",polish:"łyżeczka"},
-{english:"ally",polish:"sojusznik"},
-{english:"avenue",polish:"aleja"},
-{english:"owe",polish:"być winnym"},
-{english:"transform",polish:"przekształcać"},
-{english:"narrow",polish:"wąski"},
-{english:"ethnic",polish:"etniczny"},
-{english:"scholar",polish:"uczony / stypendysta"},
-{english:"abandon",polish:"porzucać"},
-{english:"practical",polish:"praktyczny"},
-{english:"resistance",polish:"opór"},
-{english:"illness",polish:"choroba"},
-{english:"embrace",polish:"obejmować / przytulać"},
-{english:"volunteer",polish:"wolontariusz / zgłaszać się"},
-{english:"evaluation",polish:"ocena"},
-{english:"opposite",polish:"przeciwny / naprzeciwko"},
-{english:"switch",polish:"zmieniać / przełącznik"},
-{english:"perceive",polish:"postrzegać"},
-{english:"assumption",polish:"założenie"},
-{english:"leading",polish:"wiodący"},
-{english:"widely",polish:"szeroko"},
-{english:"approximately",polish:"około"},
-{english:"elsewhere",polish:"gdzie indziej"},
-{english:"cap",polish:"czapka / limit"},
-{english:"attach",polish:"dołączać"},
-{english:"yell",polish:"wrzeszczeć"},
-{english:"racial",polish:"rasowy"},
-{english:"pot",polish:"garnek"},
-{english:"consideration",polish:"rozważenie"},
-{english:"prior",polish:"wcześniejszy"},
-{english:"rarely",polish:"rzadko"},
-{english:"preserve",polish:"zachować"},
-{english:"enormous",polish:"ogromny"},
-{english:"factory",polish:"fabryka"},
-{english:"clip",polish:"klips / przycinać"},
-{english:"giant",polish:"gigant"},
-{english:"submit",polish:"składać / poddawać się"},
-{english:"remaining",polish:"pozostały"},
-{english:"rid",polish:"pozbywać się"},
-{english:"origin",polish:"pochodzenie"},
-{english:"coat",polish:"płaszcz"},
-{english:"impose",polish:"narzucać"},
-{english:"innocent",polish:"niewinny"},
-{english:"insight",polish:"wgląd"},
-{english:"accurate",polish:"dokładny"},
-{english:"provision",polish:"zapewnienie / przepis"},
-{english:"vary",polish:"różnić się"},
-{english:"jacket",polish:"kurtka"},
-{english:"fiction",polish:"fikcja"},
-{english:"imply",polish:"sugerować"},
-{english:"bend",polish:"zginać"},
-{english:"assault",polish:"atak"},
-{english:"boot",polish:"but"},
-{english:"peer",polish:"rówieśnik / wpatrywać się"},
-{english:"enhance",polish:"ulepszać"},
-{english:"slide",polish:"ślizgać się"},
-{english:"favor",polish:"przysługa"},
-{english:"aunt",polish:"ciotka"},
-{english:"prospect",polish:"perspektywa"},
-{english:"settlement",polish:"osiedle / ugoda"},
-{english:"justify",polish:"uzasadniać"},
-{english:"depth",polish:"głębokość"},
-{english:"tension",polish:"napięcie"},
-{english:"normally",polish:"normalnie"},
-{english:"mess",polish:"bałagan"},
-{english:"steel",polish:"stal"},
-{english:"enterprise",polish:"przedsiębiorstwo"},
-{english:"moreover",polish:"ponadto"},
-{english:"ordinary",polish:"zwykły"},
-{english:"anxiety",polish:"niepokój"},
-{english:"essay",polish:"esej"},
-{english:"odd",polish:"dziwny / nieparzysty"},
-{english:"urge",polish:"nalegać / potrzeba"},
-{english:"toss",polish:"rzucać"},
-{english:"navy",polish:"marynarka wojenna"},
-{english:"angle",polish:"kąt"},
-{english:"criticize",polish:"krytykować"},
-{english:"complicated",polish:"skomplikowany"},
-{english:"prize",polish:"nagroda"},
-{english:"assign",polish:"przydzielać"},
-{english:"awareness",polish:"świadomość"},
-{english:"provider",polish:"dostawca"},
-{english:"minor",polish:"mniejszy / nieletni"},
-{english:"privacy",polish:"prywatność"},
-{english:"arrange",polish:"organizować"},
-{english:"penalty",polish:"kara"},
-{english:"bureau",polish:"biuro"},
-{english:"arise",polish:"pojawiać się"},
-{english:"sake",polish:"dla dobra"},
-{english:"heavily",polish:"ciężko / mocno"},
-{english:"diversity",polish:"różnorodność"},
-{english:"string",polish:"sznurek"},
-{english:"lawsuit",polish:"pozew"},
-{english:"latter",polish:"ten drugi"},
-{english:"deputy",polish:"zastępca"},
-{english:"restore",polish:"przywracać"},
-{english:"besides",polish:"poza tym"},
-{english:"intense",polish:"intensywny"},
-{english:"lane",polish:"pas (drogi)"},
-{english:"absence",polish:"nieobecność"},
-{english:"recognition",polish:"uznanie"},
-{english:"tablespoon",polish:"łyżka"},
-{english:"construct",polish:"budować"},
-{english:"whereas",polish:"podczas gdy"},
-{english:"involvement",polish:"zaangażowanie"},
-{english:"permanent",polish:"stały"},
-{english:"whisper",polish:"szeptać"},
-{english:"objective",polish:"cel / obiektywny"},
-{english:"nowhere",polish:"nigdzie"},
-{english:"evolve",polish:"rozwijać się"},
-{english:"crucial",polish:"kluczowy"},
-{english:"ridiculous",polish:"absurdalny"},
-{english:"missile",polish:"pocisk"},
-{english:"roughly",polish:"mniej więcej"},
-{english:"constitutional",polish:"konstytucyjny"},
-{english:"related",polish:"powiązany"},
-{english:"swing",polish:"huśtać się"},
-{english:"ultimate",polish:"ostateczny"},
-{english:"manufacturer",polish:"producent"},
-{english:"wipe",polish:"wycierać"},
-{english:"crop",polish:"uprawa"},
-{english:"dimension",polish:"wymiar"},
-{english:"resist",polish:"opierać się"},
-{english:"rough",polish:"szorstki / trudny"},
-{english:"occupy",polish:"zajmować"},
-{english:"emphasis",polish:"nacisk"},
-{english:"inner",polish:"wewnętrzny"},
-{english:"proceed",polish:"kontynuować"},
-{english:"violate",polish:"naruszać"},
-{english:"pace",polish:"tempo"},
-{english:"champion",polish:"mistrz"},
-{english:"snap",polish:"trzask / pstryknąć"},
-{english:"initially",polish:"początkowo"},
-{english:"unlikely",polish:"mało prawdopodobny"},
-{english:"burden",polish:"ciężar"},
-{english:"violation",polish:"naruszenie"},
-{english:"unlike",polish:"w przeciwieństwie do"},
-{english:"lifetime",polish:"całe życie"},
-{english:"ongoing",polish:"trwający"},
-{english:"react",polish:"reagować"},
-{english:"mortgage",polish:"kredyt hipoteczny"},
-{english:"spin",polish:"kręcić się"},
-{english:"hopefully",polish:"miejmy nadzieję"},
-{english:"menu",polish:"menu"},
-{english:"interpret",polish:"interpretować"},
-{english:"dismiss",polish:"odrzucać"},
-{english:"apparent",polish:"oczywisty"},
-{english:"arrangement",polish:"układ"},
-{english:"incorporate",polish:"włączać"},
-{english:"split",polish:"dzielić"},
-{english:"storage",polish:"przechowywanie"},
-{english:"framework",polish:"struktura"},
-{english:"chase",polish:"gonić"},
-{english:"sigh",polish:"westchnienie"},
-{english:"assure",polish:"zapewniać"},
-{english:"utility",polish:"użyteczność"},
-{english:"wealthy",polish:"bogaty"},
-{english:"alliance",polish:"sojusz"},
-{english:"possess",polish:"posiadać"},
-{english:"empire",polish:"imperium"},
-{english:"testimony",polish:"zeznanie"}
+let allQuestions = [
 
-
+{english:"1",polish:"1_"},
+{english:"2",polish:"2_"},
+{english:"3",polish:"3_"},
+{english:"4",polish:"4_"},
+{english:"5",polish:"5_"},
+{english:"6",polish:"6_"},
+{english:"7",polish:"7_"},
+{english:"8",polish:"8_"},
+{english:"9",polish:"9_"},
+{english:"10",polish:"10_"},
+{english:"11",polish:"11_"},
+{english:"12",polish:"12_"},
+{english:"13",polish:"13_"},
+{english:"14",polish:"14_"},
+{english:"15",polish:"15_"},
+{english:"16",polish:"16_"},
+{english:"17",polish:"17_"},
+{english:"18",polish:"18_"},
+{english:"19",polish:"19_"},
+{english:"20",polish:"20_"}
 
 ];
 
+let quizData = [];
 let currentQuestion = 0;
 let score = 0;
-let startTime = Date.now();
-let reverse = false;
+let startTime = 0;
+let selectedBasketStart = 0;
 
 function shuffleArray(array){
-  return array.sort(()=>Math.random()-0.5);
+  return [...array].sort(() => Math.random() - 0.5);
 }
 
-quizData = shuffleArray(quizData);
-
-function getRandomItems(array,num,exclude){
-  const filtered=array.filter(item=>item!==exclude);
-  const shuffled=shuffleArray(filtered);
-  return shuffled.slice(0,num);
+function normalizeText(txt){
+  return txt.toLowerCase().trim().replace(/\s+/g,' ');
 }
+
+function createBaskets(){
+
+  const select = document.getElementById("basketList");
+
+  for(let i=0;i<allQuestions.length;i+=5){
+
+    const option = document.createElement("option");
+
+    option.value = i;
+    option.textContent = `Koszyk ${(i/5)+1}`;
+
+    select.appendChild(option);
+  }
+}
+
+document.getElementById("startBtn").addEventListener("click",()=>{
+
+  const select = document.getElementById("basketList");
+
+  if(select.value===""){
+    alert("Wybierz koszyk");
+    return;
+  }
+
+  selectedBasketStart = Number(select.value);
+
+  quizData = shuffleArray(
+    allQuestions.slice(
+      selectedBasketStart,
+      selectedBasketStart + 5
+    )
+  );
+
+  currentQuestion = 0;
+  score = 0;
+  startTime = Date.now();
+
+  document.getElementById("basketSelect")
+    .classList.add("hidden");
+
+  document.getElementById("quiz")
+    .classList.remove("hidden");
+
+  document.getElementById("result").innerHTML = "";
+
+  showQuestion();
+});
 
 function showQuestion(){
 
   const q = quizData[currentQuestion];
 
-  const questionText = reverse ? q.polish : q.english;
-  const correctAnswer = reverse ? q.english : q.polish;
+  document.getElementById("question").textContent =
+    q.english;
 
-  document.getElementById("question").textContent = questionText;
+  const inp = document.getElementById("answerInput");
 
-  const wrongOptions = getRandomItems(
-    reverse ? quizData.map(x => x.english) : quizData.map(x => x.polish),
-    5,
-    correctAnswer
-  );
-
-  const allOptions = shuffleArray([correctAnswer, ...wrongOptions]);
-
-  const optionsDiv = document.getElementById("options");
-  optionsDiv.innerHTML="";
-
-  allOptions.forEach(opt=>{
-    const btn=document.createElement("div");
-    btn.textContent=opt;
-    btn.className="option";
-    btn.onclick=()=>checkAnswer(opt,correctAnswer);
-    optionsDiv.appendChild(btn);
-  });
-
+  inp.value = "";
+  inp.focus();
 }
 
-function checkAnswer(selected,correctAnswer){
+function checkAnswer(){
 
-  const optionButtons=document.querySelectorAll(".option");
+  const q = quizData[currentQuestion];
 
-  optionButtons.forEach(btn=>{
-    if(btn.textContent===correctAnswer)
-      btn.classList.add("correct");
-    else
-      btn.classList.add("wrong");
+  const user = normalizeText(
+    document.getElementById("answerInput").value
+  );
 
-    btn.onclick=null;
-  });
+  const correct = normalizeText(
+    q.polish.split('/')[0]
+  );
 
-  if(selected===correctAnswer) score++;
+  if(user === correct){
+
+    score++;
+
+    document.getElementById("result").innerHTML =
+      '<span class="correct">✔ Poprawnie</span>';
+
+  }else{
+
+    document.getElementById("result").innerHTML =
+      '❌ Poprawna odpowiedź: ' + q.polish;
+  }
 
   setTimeout(()=>{
+
+    document.getElementById("result").innerHTML = "";
+
     currentQuestion++;
 
-    if(currentQuestion<quizData.length)
+    if(currentQuestion < quizData.length){
+
       showQuestion();
-    else
+
+    }else{
+
       showResult();
+    }
 
   },1200);
-
 }
 
 function showResult(){
 
-  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("quiz")
+    .classList.add("hidden");
 
-  const endTime=Date.now();
-  const duration=Math.floor((endTime-startTime)/1000);
-  const percentage=Math.round((score/quizData.length)*100);
+  const endTime = Date.now();
 
-  document.getElementById("result").innerHTML=
-  `Twój wynik: ${score} / ${quizData.length} (${percentage}%)<br>
-  Czas: ${duration} sekund`;
+  const duration =
+    Math.floor((endTime - startTime)/1000);
 
+  const percentage =
+    Math.round((score / quizData.length) * 100);
+
+  document.getElementById("result").innerHTML = `
+    Twój wynik: ${score} / ${quizData.length}
+    (${percentage}%)
+    <br>
+    Czas: ${duration} sekund
+    <br><br>
+
+    <button id="repeatQuizBtn">
+      Powtórz quiz
+    </button>
+
+    <button id="backToBasketsBtn">
+      Wróć do wyboru koszyka
+    </button>
+  `;
+
+  document.getElementById("repeatQuizBtn")
+    .addEventListener("click",()=>{
+
+      score = 0;
+      currentQuestion = 0;
+      startTime = Date.now();
+
+      quizData = shuffleArray(
+        allQuestions.slice(
+          selectedBasketStart,
+          selectedBasketStart + 5
+        )
+      );
+
+      document.getElementById("result").innerHTML = "";
+
+      document.getElementById("quiz")
+        .classList.remove("hidden");
+
+      showQuestion();
+  });
+
+  document.getElementById("backToBasketsBtn")
+    .addEventListener("click",()=>{
+
+      score = 0;
+      currentQuestion = 0;
+
+      document.getElementById("result").innerHTML = "";
+
+      document.getElementById("basketSelect")
+        .classList.remove("hidden");
+
+      document.getElementById("quiz")
+        .classList.add("hidden");
+  });
 }
 
-document.getElementById("reverseBtn").onclick=()=>{
+document.getElementById("checkBtn")
+  .addEventListener("click",checkAnswer);
 
-  reverse=!reverse;
-  currentQuestion=0;
-  score=0;
-  startTime=Date.now();
-  document.getElementById("result").innerHTML="";
-  document.getElementById("quiz").classList.remove("hidden");
+document.getElementById("answerInput")
+  .addEventListener("keydown",e=>{
 
-  showQuestion();
+    if(e.key==="Enter"){
+      checkAnswer();
+    }
 
-};
+  });
 
-showQuestion();
+createBaskets();
 
 </script>
 
