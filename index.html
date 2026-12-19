@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -100,11 +101,11 @@ select{
 
 .hidden{display:none}
 
-/* MAŁE I WĄSKIE KOSZYKI */
+/* KOSZYKI */
 
 .basket-row{
   display:grid;
-  grid-template-columns:58px 68px 78px;
+  grid-template-columns:58px 75px 75px;
   justify-content:center;
   align-items:center;
   column-gap:4px;
@@ -121,9 +122,10 @@ select{
 }
 
 .basket-row button{
-  width:100%;
-  min-width:0;
+  width:75px;
+  min-width:75px;
   height:28px;
+  min-height:28px;
   margin:0;
   padding:2px;
   font-size:9px;
@@ -160,7 +162,7 @@ select{
   h1{font-size:27px}
 
   .basket-row{
-    grid-template-columns:54px 64px 72px;
+    grid-template-columns:54px 70px 70px;
     column-gap:3px;
     margin:5px auto;
   }
@@ -170,8 +172,11 @@ select{
   }
 
   .basket-row button{
-    font-size:8px;
+    width:70px;
+    min-width:70px;
     height:26px;
+    min-height:26px;
+    font-size:8px;
     padding:1px;
   }
 
