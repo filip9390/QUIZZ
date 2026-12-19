@@ -23,7 +23,7 @@ body{
 
 h1{font-size:32px;margin-bottom:30px}
 
-#quiz,#nawijanie,#basketSelect,#modeSelect,#daySelect,#dayBaskets{
+#quiz,#nawijanie,#modeSelect,#daySelect,#dayBaskets{
   width:100%;
   max-width:500px;
 }
@@ -81,12 +81,13 @@ select{
   display:flex;
   justify-content:center;
   align-items:center;
-  gap:10px;
+  flex-wrap:wrap;
+  gap:8px;
   margin:8px 0;
 }
 
 .basket-row span{
-  width:130px;
+  width:100px;
   font-size:18px;
   text-align:right;
 }
@@ -110,6 +111,14 @@ select{
 #dontKnowBtn{background:#B22222}
 #dontKnowBtn:hover{background:#D32F2F}
 
+/* IDENTYCZNY KOLOR OBU PRZYCISKÓW */
+#checkProgressBtn{
+  background:#555;
+}
+#checkProgressBtn:hover{
+  background:#777;
+}
+
 </style>
 </head>
 
@@ -125,17 +134,6 @@ select{
 <div id="modeSelect">
   <h2>Wybierz tryb</h2>
   <button id="nawijanieModeBtn">Słuchanie</button>
-  <button id="klikanieModeBtn">Sprawdź postęp</button>
-</div>
-
-<div id="basketSelect" class="hidden">
-  <h2>Wybierz koszyk</h2>
-  <select id="basketList">
-    <option value="">-- wybierz koszyk --</option>
-  </select>
-  <br><br>
-  <button id="startBtn">Start</button>
-  <button id="basketBackBtn">Powrót</button>
 </div>
 
 <div id="daySelect" class="hidden">
@@ -1985,7 +1983,6 @@ let allQuestions = [
 {english:"obsolescence",polish:"starzenie się / dezaktualizacja"},
 {english:"chromatic",polish:"chromatyczny"},
 {english:"windmills",polish:"wiatraki"}
-
 ];
 
 
@@ -3038,7 +3035,6 @@ const planNauki = {
 
 // =====================================
 // KOMENTARZE WEDŁUG KOLEJNOŚCI
-// WYSTĘPOWANIA KOSZYKA W DNIU
 // =====================================
 
 const komentarzeKoszykow = [
@@ -3127,18 +3123,12 @@ function stopTimer(){
 // WYBÓR TRYBU
 // =====================================
 
-function chooseMode(mode){
+function chooseMode(){
   document.getElementById("modeSelect").classList.add("hidden");
-
-  if(mode === "klikanie"){
-    document.getElementById("basketSelect").classList.remove("hidden");
-  }else{
-    document.getElementById("daySelect").classList.remove("hidden");
-  }
+  document.getElementById("daySelect").classList.remove("hidden");
 }
 
 function backToModes(){
-  document.getElementById("basketSelect").classList.add("hidden");
   document.getElementById("daySelect").classList.add("hidden");
   document.getElementById("dayBaskets").classList.add("hidden");
   document.getElementById("modeSelect").classList.remove("hidden");
@@ -3146,7 +3136,7 @@ function backToModes(){
 
 
 // =====================================
-// TWORZENIE DNI I KOSZYKÓW
+// TWORZENIE DNI
 // =====================================
 
 function createDays(){
@@ -3156,17 +3146,6 @@ function createDays(){
     const option = document.createElement("option");
     option.value = i;
     option.textContent = `Dzień ${i}`;
-    select.appendChild(option);
-  }
-}
-
-function createBaskets(){
-  const select = document.getElementById("basketList");
-
-  for(let i=1;i<=getTotalBaskets();i++){
-    const option = document.createElement("option");
-    option.value = i;
-    option.textContent = `Koszyk ${i}`;
     select.appendChild(option);
   }
 }
@@ -3204,21 +3183,28 @@ function showDayBaskets(){
     const label = document.createElement("span");
     label.textContent = `Koszyk ${basketNumber}`;
 
-    const button = document.createElement("button");
-    button.textContent = "Nawijaj";
-    button.addEventListener("click",()=>{
+    // PRZYCISK NAWIJANIA
+    const nawijaButton = document.createElement("button");
+    nawijaButton.textContent = "Nawijaj";
+    nawijaButton.addEventListener("click",()=>{
       startNawijanie(basketNumber);
+    });
+
+    // PRZYCISK SPRAWDŹ POSTĘP
+    const progressButton = document.createElement("button");
+    progressButton.id = "checkProgressBtn";
+    progressButton.textContent = "Sprawdź postęp";
+    progressButton.addEventListener("click",()=>{
+      startQuiz(basketNumber);
     });
 
     const comment = document.createElement("span");
     comment.className = "basket-comment";
-
-    // KOMENTARZ ZALEŻY OD POZYCJI NA LIŚCIE,
-    // A NIE OD NUMERU KOSZYKA
     comment.textContent = komentarzeKoszykow[index] || "";
 
     row.appendChild(label);
-    row.appendChild(button);
+    row.appendChild(nawijaButton);
+    row.appendChild(progressButton);
     row.appendChild(comment);
 
     container.appendChild(row);
@@ -3232,36 +3218,24 @@ function backToDays(){
 
 
 // =====================================
-// QUIZ - TRYB SPRAWDŹ POSTĘP
+// QUIZ - SPRAWDŹ POSTĘP
 // =====================================
 
-function getSelectedBasket(){
-  const select = document.getElementById("basketList");
+function startQuiz(basketNumber){
+  selectedBasketStart = basketNumber;
 
-  if(select.value === ""){
-    alert("Wybierz koszyk");
-    return false;
-  }
-
-  selectedBasketStart = Number(select.value);
   quizData = shuffleArray(getBasketWords(selectedBasketStart));
 
   if(quizData.length === 0){
     alert("Ten koszyk jest pusty");
-    return false;
+    return;
   }
-
-  return true;
-}
-
-function startQuiz(){
-  if(!getSelectedBasket()) return;
 
   currentQuestion = 0;
   correctAnswers = 0;
   answeredQuestions = 0;
 
-  document.getElementById("basketSelect").classList.add("hidden");
+  document.getElementById("dayBaskets").classList.add("hidden");
   document.getElementById("quiz").classList.remove("hidden");
   document.getElementById("result").innerHTML = "";
 
@@ -3332,7 +3306,7 @@ function quizBack(){
   document.getElementById("result").innerHTML = "";
 
   document.getElementById("quiz").classList.add("hidden");
-  document.getElementById("basketSelect").classList.remove("hidden");
+  document.getElementById("dayBaskets").classList.remove("hidden");
 }
 
 
@@ -3357,7 +3331,7 @@ function showResult(){
     Nie znam: ${answeredQuestions - correctAnswers}
     <br><br>
     <button id="repeatQuizBtn">Powtórz quiz</button>
-    <button id="backToBasketsBtn">Wróć do wyboru koszyka</button>
+    <button id="backToBasketsBtn">Wróć do koszyków</button>
   `;
 
   document.getElementById("repeatQuizBtn").addEventListener("click",()=>{
@@ -3377,8 +3351,7 @@ function showResult(){
     currentQuestion = 0;
 
     document.getElementById("result").innerHTML = "";
-    document.getElementById("basketSelect").classList.remove("hidden");
-    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("dayBaskets").classList.remove("hidden");
   });
 }
 
@@ -3487,18 +3460,13 @@ function stopNawijanie(){
 // =====================================
 
 document.getElementById("nawijanieModeBtn").addEventListener("click",()=>{
-  chooseMode("nawijanie");
+  chooseMode();
 });
 
-document.getElementById("klikanieModeBtn").addEventListener("click",()=>{
-  chooseMode("klikanie");
-});
-
-document.getElementById("basketBackBtn").addEventListener("click",backToModes);
 document.getElementById("dayBackBtn").addEventListener("click",backToModes);
 document.getElementById("dayContinueBtn").addEventListener("click",showDayBaskets);
 document.getElementById("basketsBackBtn").addEventListener("click",backToDays);
-document.getElementById("startBtn").addEventListener("click",startQuiz);
+
 document.getElementById("pronunciationBtn").addEventListener("click",pronounceWord);
 document.getElementById("showTranslationBtn").addEventListener("click",showTranslation);
 
@@ -3518,7 +3486,6 @@ document.getElementById("backBtn").addEventListener("click",stopNawijanie);
 // START APLIKACJI
 // =====================================
 
-createBaskets();
 createDays();
 
 </script>
