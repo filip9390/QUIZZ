@@ -106,13 +106,13 @@ select{
 
 .basket-row{
   display:grid;
-  grid-template-columns:54px 86px 86px;
+  grid-template-columns:54px minmax(0,1fr) minmax(0,1fr);
   justify-content:center;
   align-items:center;
   column-gap:5px;
   row-gap:2px;
   margin:5px auto;
-  width:fit-content;
+  width:100%;
   max-width:100%;
 }
 
@@ -123,13 +123,13 @@ select{
 }
 
 .basket-row button{
-  width:86px;
-  min-width:86px;
-  height:36px;
-  min-height:36px;
+  width:100%;
+  min-width:0;
+  height:65px;
+  min-height:65px;
   margin:0;
   padding:3px;
-  font-size:12px;
+  font-size:15px;
   line-height:1.1;
   border-radius:7px;
   white-space:normal;
@@ -178,7 +178,7 @@ select{
   #dayBaskets h2{font-size:18px;margin:8px 0}
 
   .basket-row{
-    grid-template-columns:48px 202px 202px;
+    grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);
     column-gap:4px;
     row-gap:1px;
     margin:4px auto;
@@ -189,11 +189,11 @@ select{
   }
 
   .basket-row button{
-    width:202px;
-    min-width:202px;
-    height:102px;
-    min-height:102px;
-    font-size:12px;
+    width:100%;
+    min-width:0;
+    height:65px;
+    min-height:65px;
+    font-size:14px;
     padding:2px;
   }
 
@@ -935,5 +935,3 @@ createDays();
 
 </body>
 </html>
-
-
