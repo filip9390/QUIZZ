@@ -3291,18 +3291,6 @@ function showDayBaskets(){
 
     label.textContent = `Koszyk ${basketNumber}`;
 
-    // PRZYCISK NAWIJANIA
-
-    const nawijaButton = document.createElement("button");
-
-    nawijaButton.textContent = "Nawijaj";
-
-    nawijaButton.addEventListener("click",()=>{
-
-      startNawijanie(basketNumber);
-
-    });
-
     // PRZYCISK SPRAWDŹ POSTĘP
 
     const progressButton = document.createElement("button");
@@ -3317,6 +3305,19 @@ function showDayBaskets(){
 
     });
 
+
+    // PRZYCISK NAWIJANIA
+
+    const nawijaButton = document.createElement("button");
+
+    nawijaButton.textContent = "Nawijaj";
+
+    nawijaButton.addEventListener("click",()=>{
+
+      startNawijanie(basketNumber);
+
+    });
+
     // KOMENTARZ
 
     const comment = document.createElement("span");
@@ -3327,9 +3328,9 @@ function showDayBaskets(){
 
     row.appendChild(label);
 
-    row.appendChild(nawijaButton);
-
     row.appendChild(progressButton);
+
+    row.appendChild(nawijaButton);
 
     row.appendChild(comment);
 
@@ -3720,4 +3721,3 @@ createDays();
 
 </body>
 </html>
-
