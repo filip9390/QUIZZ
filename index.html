@@ -72,6 +72,12 @@ h1{
   max-width:500px;
 }
 
+/* PRZESUNIĘCIE PANELU KOSZYKÓW W GÓRĘ */
+
+#dayBaskets{
+  transform:translateY(-25px);
+}
+
 .question{
   font-size:clamp(26px,6vw,34px);
   margin-bottom:30px;
@@ -188,7 +194,7 @@ select{
 
   margin:var(--basket-button-gap-vertical) auto;
 
-  min-height:32px;
+  min-height:56px;
 
 }
 
@@ -238,11 +244,7 @@ select{
 
   box-sizing:border-box;
 
-  /* ODSTĘP POZIOMY */
-
   margin:0 calc(var(--basket-button-gap-horizontal) / 2);
-
-  /* PADDING PIONOWY I POZIOMY */
 
   padding:
     var(--basket-button-padding-vertical)
@@ -316,7 +318,7 @@ select{
     /* ETYKIETY */
 
     --basket-label-width:70px;
-    --basket-label-distance:77px;
+    --basket-label-distance:155px;
     --basket-label-font-size:9px;
 
   }
