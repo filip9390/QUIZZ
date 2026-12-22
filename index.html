@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -8,6 +7,12 @@
 
 <style>
 body{
+  font-family:Arial,sans-serif;
+  background:black;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
   align-items:center;
   min-height:100vh;
   margin:0;
@@ -103,7 +108,7 @@ select{
   grid-template-columns:54px minmax(0,1fr) minmax(0,1fr);
   justify-content:center;
   align-items:center;
-  column-gap:2px;
+  column-gap:5px;
   row-gap:2px;
   margin:5px auto;
   width:100%;
@@ -433,7 +438,7 @@ function updateTimer(){
   const milliseconds = String(Math.floor((elapsed % 1000) / 10)).padStart(2,"0");
 
   document.getElementById("nawijanieTimer").textContent =
-    `${minutes}:${seconds}:${milliseconds}`;
+    ${minutes}:${seconds}:${milliseconds};
 
 }
 
@@ -459,7 +464,7 @@ function createDays(){
 
     option.value = i;
 
-    option.textContent = `Dzień ${i}`;
+    option.textContent = Dzień ${i};
 
     select.appendChild(option);
 
@@ -492,7 +497,7 @@ function showDayBaskets(){
   document.getElementById("dayBaskets").classList.remove("hidden");
 
   document.getElementById("selectedDayTitle").textContent =
-    `Dzień ${selectedDay}`;
+    Dzień ${selectedDay};
 
   const container = document.getElementById("basketButtons");
 
@@ -506,7 +511,7 @@ function showDayBaskets(){
 
     const label = document.createElement("span");
 
-    label.textContent = `Koszyk ${basketNumber}`;
+    label.textContent = Koszyk ${basketNumber};
 
     // PRZYCISK NAWIJANIA
 
@@ -770,7 +775,7 @@ function startNawijanie(basketNumber){
 
   if(words.length === 0){
 
-    alert(`Koszyk ${basketNumber} nie ma jeszcze słówek.`);
+    alert(Koszyk ${basketNumber} nie ma jeszcze słówek.);
 
     return;
 
@@ -819,7 +824,7 @@ function readNextWord(runId){
   document.getElementById("nawijaniePolish").textContent = q.polish;
 
   document.getElementById("nawijanieStatus").textContent =
-    `Dzień ${selectedDay} | Koszyk ${selectedNawijaBasket} | Słuchaj i powtarzaj! 🔊`;
+    Dzień ${selectedDay} | Koszyk ${selectedNawijaBasket} | Słuchaj i powtarzaj! 🔊;
 
   const englishSpeech = new SpeechSynthesisUtterance(q.english);
 
