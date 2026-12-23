@@ -7,39 +7,23 @@
 <title>SRS APP 🚀</title>
 
 <style>
-
-/* =====================================
-   USTAWIENIA APLIKACJI
-===================================== */
-
 :root{
-
   --basket-button-width:150px;
   --basket-button-height:56px;
-
   --basket-button-padding-vertical:2px;
   --basket-button-padding-horizontal:2px;
-
   --basket-button-gap-horizontal:4px;
   --basket-button-gap-vertical:12px;
-
   --basket-button-font-size:15px;
-
   --basket-label-width:75px;
   --basket-label-distance:165px;
   --basket-label-font-size:10px;
-
   --button-width:220px;
   --button-height:48px;
   --button-padding-vertical:10px;
   --button-padding-horizontal:10px;
   --button-margin:5px;
-
 }
-
-/* =====================================
-   USTAWIENIA GŁÓWNE
-===================================== */
 
 body{
   font-family:Arial,sans-serif;
@@ -56,48 +40,26 @@ body{
   box-sizing:border-box;
 }
 
-h1{
-  font-size:32px;
-  margin-bottom:30px;
-}
+h1{font-size:32px;margin-bottom:30px;}
 
 #quiz,#nawijanie,#daySelect,#dayBaskets{
   width:100%;
   max-width:500px;
 }
 
-/* PRZESUNIĘCIE PANELU KOSZYKÓW W GÓRĘ */
-
-#dayBaskets{
-  transform:translateY(-45px);
-}
-
-/* PRZESUNIĘCIE PRZYCISKU POWRÓT W GÓRĘ */
-
-#basketsBackBtn{
-  margin-top:0;
-  transform:translateY(-12px);
-}
+#dayBaskets{transform:translateY(-45px);}
+#basketsBackBtn{margin-top:0;transform:translateY(-12px);}
 
 .question{
   font-size:clamp(26px,6vw,34px);
   margin-bottom:30px;
 }
 
-/* =====================================
-   STANDARDOWE PRZYCISKI
-===================================== */
-
 button{
   width:var(--button-width);
   height:var(--button-height);
-
   box-sizing:border-box;
-
-  padding:
-    var(--button-padding-vertical)
-    var(--button-padding-horizontal);
-
+  padding:var(--button-padding-vertical) var(--button-padding-horizontal);
   font-size:16px;
   border-radius:10px;
   border:none;
@@ -105,24 +67,14 @@ button{
   background:#555;
   color:white;
   margin:var(--button-margin);
-
   display:inline-flex;
   justify-content:center;
   align-items:center;
 }
 
-button:hover{
-  background:#777;
-}
+button:hover{background:#777;}
 
-/* =====================================
-   WYNIKI I TŁUMACZENIA
-===================================== */
-
-.result{
-  font-size:28px;
-  margin-top:25px;
-}
+.result{font-size:28px;margin-top:25px;}
 
 .translation{
   font-size:26px;
@@ -130,13 +82,7 @@ button:hover{
   color:#4CAF50;
 }
 
-/* =====================================
-   NAWIJANIE
-===================================== */
-
-#nawijanie{
-  margin-top:20px;
-}
+#nawijanie{margin-top:20px;}
 
 #nawijanieEnglish{
   font-size:clamp(30px,7vw,40px);
@@ -174,56 +120,32 @@ select{
   max-width:100%;
 }
 
-.hidden{
-  display:none;
-}
-
-/* =====================================
-   KOSZYKI – WIERSZE
-===================================== */
+.hidden{display:none;}
 
 .basket-row{
-
   display:flex;
   justify-content:center;
   align-items:center;
-
   position:relative;
-
   width:100%;
   max-width:500px;
-
   margin:var(--basket-button-gap-vertical) auto;
-
   min-height:56px;
-
 }
 
-/* =====================================
-   KOSZYKI – ETYKIETY
-===================================== */
-
 .basket-label{
-
   position:absolute;
-
   right:calc(50% + var(--basket-label-distance));
-
   display:flex;
   flex-direction:column;
   justify-content:center;
   align-items:flex-end;
-
   height:28px;
-
   width:var(--basket-label-width);
-
   font-size:var(--basket-label-font-size);
-
   line-height:13px;
   white-space:nowrap;
   text-align:right;
-
 }
 
 .basket-comment{
@@ -231,99 +153,44 @@ select{
   font-weight:bold;
 }
 
-/* =====================================
-   KOSZYKI – PRZYCISKI
-===================================== */
-
 .basket-row button{
-
   width:var(--basket-button-width);
   min-width:var(--basket-button-width);
-
   height:var(--basket-button-height);
   min-height:var(--basket-button-height);
-
   box-sizing:border-box;
-
   margin:0 calc(var(--basket-button-gap-horizontal) / 2);
-
-  padding:
-    var(--basket-button-padding-vertical)
-    var(--basket-button-padding-horizontal);
-
+  padding:var(--basket-button-padding-vertical) var(--basket-button-padding-horizontal);
   font-size:var(--basket-button-font-size);
-
   line-height:1.1;
-
   border-radius:6px;
-
   white-space:normal;
-
 }
 
-/* =====================================
-   KOLOROWE PRZYCISKI QUIZU
-===================================== */
-
-#knowBtn{
-  background:#228B22;
-}
-
-#knowBtn:hover{
-  background:#2EAD2E;
-}
-
-#dontKnowBtn{
-  background:#B22222;
-}
-
-#dontKnowBtn:hover{
-  background:#D32F2F;
-}
-
-#checkProgressBtn{
-  background:#555;
-}
-
-#checkProgressBtn:hover{
-  background:#777;
-}
-
-/* =====================================
-   TELEFONY – OSOBNA REGULACJA
-===================================== */
+#knowBtn{background:#228B22;}
+#knowBtn:hover{background:#2EAD2E;}
+#dontKnowBtn{background:#B22222;}
+#dontKnowBtn:hover{background:#D32F2F;}
+#checkProgressBtn{background:#555;}
+#checkProgressBtn:hover{background:#777;}
 
 @media(max-width:400px){
-
   :root{
-
     --basket-button-width:140px;
     --basket-button-height:52px;
-
     --basket-button-padding-vertical:1px;
     --basket-button-padding-horizontal:2px;
-
     --basket-button-gap-horizontal:4px;
     --basket-button-gap-vertical:10px;
-
     --basket-button-font-size:13px;
-
     --basket-label-width:70px;
     --basket-label-distance:155px;
     --basket-label-font-size:9px;
-
   }
 
-  h1{
-    font-size:27px;
-  }
-
-  .basket-label{
-    line-height:12px;
-  }
-
+  h1{font-size:27px;}
+  .basket-label{line-height:12px;}
 }
-
 </style>
 </head>
 
@@ -331,76 +198,40 @@ select{
 
 <h1>🗽 SRS APP 🚀</h1>
 
-<!-- WYBÓR DNIA -->
-
 <div id="daySelect">
-
   <h2>Wybierz dzień nauki</h2>
-
   <select id="dayList">
     <option value="">-- wybierz dzień --</option>
   </select>
-
   <br><br>
-
   <button id="dayContinueBtn">Dalej</button>
-
 </div>
-
-<!-- KOSZYKI -->
 
 <div id="dayBaskets" class="hidden">
-
   <h2 id="selectedDayTitle"></h2>
-
   <div id="basketButtons"></div>
-
   <br>
-
   <button id="basketsBackBtn">Powrót</button>
-
 </div>
-
-<!-- QUIZ -->
 
 <div id="quiz" class="hidden">
-
   <div class="question" id="question"></div>
-
   <button id="pronunciationBtn">🔊 Wymowa</button>
-
   <button id="showTranslationBtn">Tłumacz</button>
-
   <div id="translation" class="translation hidden"></div>
-
   <br>
-
   <button id="knowBtn">Znam</button>
-
   <button id="dontKnowBtn">Nie znam</button>
-
   <br>
-
   <button id="quizBackBtn">Powrót</button>
-
 </div>
 
-<!-- NAWIJANIE -->
-
 <div id="nawijanie" class="hidden">
-
   <div id="nawijanieEnglish"></div>
-
   <div id="nawijaniePolish"></div>
-
-  <div id="nawijanieStatus">
-    Słuchaj i powtarzaj! 🔊
-  </div>
-
+  <div id="nawijanieStatus">Słuchaj i powtarzaj! 🔊</div>
   <div id="nawijanieTimer">00:00:00</div>
-
   <button id="backBtn">Wróć</button>
-
 </div>
 
 <div class="result" id="result"></div>
@@ -409,11 +240,9 @@ select{
 
 // =====================================
 // SŁOWNIK SŁÓWEK
-// 5 SŁÓWEK = 1 KOSZYK
 // =====================================
 
 let allQuestions = [
-
 {english:"would",polish:"by"},
 {english:"into",polish:"do (wnętrza)"},
 {english:"through",polish:"przez"},
@@ -435,7 +264,6 @@ let allQuestions = [
 {english:"able",polish:"zdolny"},
 {english:"else",polish:"inny"},
 {english:"several",polish:"kilka"}
-
 ];
 
 // =====================================
@@ -443,15 +271,12 @@ let allQuestions = [
 // =====================================
 
 const planNauki = {};
-
 const odstepy = [0,2,4,8,16,32,64,128,256];
 
 for(let day=1;day<=360;day++){
-
   planNauki[day] = odstepy
     .map(offset => day-offset)
     .filter(number => number > 0);
-
 }
 
 // =====================================
@@ -459,17 +284,15 @@ for(let day=1;day<=360;day++){
 // =====================================
 
 const komentarzeKoszykow = [
-
-"Nauka",
-"+2 dni",
-"+4 dni",
-"+8 dni",
-"+16 dni",
-"+32 dni",
-"+64 dni",
-"+128 dni",
-"+256 dni"
-
+  "Nauka",
+  "+2 dni",
+  "+4 dni",
+  "+8 dni",
+  "+16 dni",
+  "+32 dni",
+  "+64 dni",
+  "+128 dni",
+  "+256 dni"
 ];
 
 // =====================================
@@ -492,6 +315,68 @@ let nawijaRunId = 0;
 let timerInterval = null;
 let timerStart = 0;
 
+// Tymczasowe odpowiedzi z aktualnego quizu
+let currentQuizAnswers = {};
+
+// =====================================
+// ZAPIS WYNIKÓW QUIZÓW
+// =====================================
+
+// Struktura:
+// {
+//   "1": {
+//     "1": {
+//       completed: true,
+//       answers: {
+//         "would": true,
+//         "into": false
+//       }
+//     }
+//   }
+// }
+
+const STORAGE_KEY = "srsAppQuizProgress";
+
+let quizProgress = loadQuizProgress();
+
+function loadQuizProgress(){
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : {};
+  }catch(error){
+    console.error("Nie udało się odczytać zapisanych wyników:",error);
+    return {};
+  }
+}
+
+function saveQuizProgress(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(quizProgress));
+  }catch(error){
+    console.error("Nie udało się zapisać wyników:",error);
+    alert("Nie udało się zapisać wyników w pamięci przeglądarki.");
+  }
+}
+
+function getBasketProgress(day,basketNumber){
+  return quizProgress[String(day)]?.[String(basketNumber)] || null;
+}
+
+function saveCompletedQuiz(){
+  if(!selectedDay || !selectedBasketStart) return;
+
+  if(!quizProgress[String(selectedDay)]){
+    quizProgress[String(selectedDay)] = {};
+  }
+
+  quizProgress[String(selectedDay)][String(selectedBasketStart)] = {
+    completed:true,
+    answers:{...currentQuizAnswers}
+  };
+
+  saveQuizProgress();
+}
+
 // =====================================
 // PODZIAŁ NA KOSZYKI
 // =====================================
@@ -499,23 +384,16 @@ let timerStart = 0;
 const WORDS_PER_BASKET = 5;
 
 function getBasketWords(basketNumber){
-
   const start = (basketNumber - 1) * WORDS_PER_BASKET;
-
   return allQuestions.slice(start,start+WORDS_PER_BASKET);
-
 }
 
 function getTotalBaskets(){
-
   return Math.ceil(allQuestions.length / WORDS_PER_BASKET);
-
 }
 
 function shuffleArray(array){
-
   return [...array].sort(() => Math.random() - 0.5);
-
 }
 
 // =====================================
@@ -523,38 +401,26 @@ function shuffleArray(array){
 // =====================================
 
 function startTimer(){
-
   clearInterval(timerInterval);
-
   timerStart = Date.now();
-
   updateTimer();
-
   timerInterval = setInterval(updateTimer,10);
-
 }
 
 function updateTimer(){
-
   const elapsed = Date.now() - timerStart;
 
   const minutes = String(Math.floor(elapsed / 60000)).padStart(2,"0");
-
   const seconds = String(Math.floor((elapsed % 60000) / 1000)).padStart(2,"0");
-
   const milliseconds = String(Math.floor((elapsed % 1000) / 10)).padStart(2,"0");
 
   document.getElementById("nawijanieTimer").textContent =
     `${minutes}:${seconds}:${milliseconds}`;
-
 }
 
 function stopTimer(){
-
   clearInterval(timerInterval);
-
   timerInterval = null;
-
 }
 
 // =====================================
@@ -562,21 +428,14 @@ function stopTimer(){
 // =====================================
 
 function createDays(){
-
   const select = document.getElementById("dayList");
 
   for(let i=1;i<=360;i++){
-
     const option = document.createElement("option");
-
     option.value = i;
-
     option.textContent = `Dzień ${i}`;
-
     select.appendChild(option);
-
   }
-
 }
 
 // =====================================
@@ -584,15 +443,11 @@ function createDays(){
 // =====================================
 
 function showDayBaskets(){
-
   const day = document.getElementById("dayList").value;
 
   if(day === ""){
-
     alert("Wybierz dzień nauki");
-
     return;
-
   }
 
   selectedDay = Number(day);
@@ -600,80 +455,58 @@ function showDayBaskets(){
   const baskets = planNauki[selectedDay] || [];
 
   document.getElementById("daySelect").classList.add("hidden");
-
   document.getElementById("dayBaskets").classList.remove("hidden");
 
   document.getElementById("selectedDayTitle").textContent =
     `Dzień ${selectedDay}`;
 
   const container = document.getElementById("basketButtons");
-
   container.innerHTML = "";
 
   baskets.forEach((basketNumber,index)=>{
 
     const row = document.createElement("div");
-
     row.className = "basket-row";
 
     const label = document.createElement("div");
-
     label.className = "basket-label";
 
     const basketName = document.createElement("span");
-
     basketName.textContent = `Koszyk ${basketNumber}`;
 
     const comment = document.createElement("span");
-
     comment.className = "basket-comment";
-
     comment.textContent = komentarzeKoszykow[index] || "";
 
     label.appendChild(basketName);
-
     label.appendChild(comment);
 
     const progressButton = document.createElement("button");
-
     progressButton.id = "checkProgressBtn";
-
     progressButton.textContent = "Sprawdź postęp";
 
     progressButton.addEventListener("click",()=>{
-
       startQuiz(basketNumber);
-
     });
 
     const nawijaButton = document.createElement("button");
-
     nawijaButton.textContent = "Nawijaj";
 
     nawijaButton.addEventListener("click",()=>{
-
       startNawijanie(basketNumber);
-
     });
 
     row.appendChild(label);
-
     row.appendChild(progressButton);
-
     row.appendChild(nawijaButton);
 
     container.appendChild(row);
-
   });
-
 }
 
 function backToDays(){
-
   document.getElementById("dayBaskets").classList.add("hidden");
-
   document.getElementById("daySelect").classList.remove("hidden");
-
 }
 
 // =====================================
@@ -687,69 +520,52 @@ function startQuiz(basketNumber){
   quizData = shuffleArray(getBasketWords(selectedBasketStart));
 
   if(quizData.length === 0){
-
     alert("Ten koszyk jest pusty");
-
     return;
-
   }
 
   currentQuestion = 0;
-
   correctAnswers = 0;
-
   answeredQuestions = 0;
 
+  // Nowy zestaw odpowiedzi dla tego podejścia do quizu
+  currentQuizAnswers = {};
+
   document.getElementById("dayBaskets").classList.add("hidden");
-
   document.getElementById("quiz").classList.remove("hidden");
-
   document.getElementById("result").textContent = "";
 
   showQuestion();
-
 }
 
 function showQuestion(){
-
   const q = quizData[currentQuestion];
 
   document.getElementById("question").textContent = q.english;
-
   document.getElementById("translation").textContent = q.polish;
 
   document.getElementById("translation").classList.add("hidden");
-
   document.getElementById("showTranslationBtn").classList.remove("hidden");
 
   window.speechSynthesis.cancel();
-
 }
 
 function pronounceWord(){
-
   const word = quizData[currentQuestion].english;
 
   window.speechSynthesis.cancel();
 
   const speech = new SpeechSynthesisUtterance(word);
-
   speech.lang = "en-US";
-
   speech.rate = 0.8;
-
   speech.pitch = 1;
 
   window.speechSynthesis.speak(speech);
-
 }
 
 function showTranslation(){
-
   document.getElementById("translation").classList.remove("hidden");
-
   document.getElementById("showTranslationBtn").classList.add("hidden");
-
 }
 
 // =====================================
@@ -758,16 +574,18 @@ function showTranslation(){
 
 function answerQuestion(known){
 
+  const currentWord = quizData[currentQuestion];
+
+  // Zapamiętanie odpowiedzi dla konkretnego słówka
+  currentQuizAnswers[currentWord.english] = known;
+
   answeredQuestions++;
 
   if(known){
-
     correctAnswers++;
-
   }
 
   nextQuestion();
-
 }
 
 function nextQuestion(){
@@ -777,15 +595,10 @@ function nextQuestion(){
   currentQuestion++;
 
   if(currentQuestion < quizData.length){
-
     showQuestion();
-
   }else{
-
     showResult();
-
   }
-
 }
 
 function quizBack(){
@@ -795,13 +608,10 @@ function quizBack(){
   currentQuestion = 0;
 
   document.getElementById("translation").classList.add("hidden");
-
   document.getElementById("result").textContent = "";
 
   document.getElementById("quiz").classList.add("hidden");
-
   document.getElementById("dayBaskets").classList.remove("hidden");
-
 }
 
 // =====================================
@@ -810,6 +620,9 @@ function quizBack(){
 
 function showResult(){
 
+  // Zapis wyników dopiero po ukończeniu całego quizu
+  saveCompletedQuiz();
+
   document.getElementById("quiz").classList.add("hidden");
 
   const percentage = answeredQuestions > 0
@@ -817,27 +630,21 @@ function showResult(){
     : 0;
 
   const result = document.getElementById("result");
-
   result.textContent = "";
 
   const heading = document.createElement("div");
-
   heading.textContent = "Koniec koszyka!";
 
   const score = document.createElement("p");
-
   score.textContent = `Poprawne odpowiedzi: ${percentage}%`;
 
   const known = document.createElement("p");
-
   known.textContent = `Znam: ${correctAnswers}`;
 
   const unknown = document.createElement("p");
-
   unknown.textContent = `Nie znam: ${answeredQuestions-correctAnswers}`;
 
   const repeatButton = document.createElement("button");
-
   repeatButton.textContent = "Powtórz quiz";
 
   repeatButton.addEventListener("click",()=>{
@@ -845,21 +652,21 @@ function showResult(){
     quizData = shuffleArray(getBasketWords(selectedBasketStart));
 
     currentQuestion = 0;
-
     correctAnswers = 0;
-
     answeredQuestions = 0;
+
+    // Powtórzenie rozpoczyna nowe podejście.
+    // Wyniki zostaną zaktualizowane po ukończeniu quizu.
+    currentQuizAnswers = {};
 
     result.textContent = "";
 
     document.getElementById("quiz").classList.remove("hidden");
 
     showQuestion();
-
   });
 
   const backButton = document.createElement("button");
-
   backButton.textContent = "Wróć do koszyków";
 
   backButton.addEventListener("click",()=>{
@@ -867,25 +674,17 @@ function showResult(){
     window.speechSynthesis.cancel();
 
     currentQuestion = 0;
-
     result.textContent = "";
 
     document.getElementById("dayBaskets").classList.remove("hidden");
-
   });
 
   result.appendChild(heading);
-
   result.appendChild(score);
-
   result.appendChild(known);
-
   result.appendChild(unknown);
-
   result.appendChild(repeatButton);
-
   result.appendChild(backButton);
-
 }
 
 // =====================================
@@ -894,36 +693,49 @@ function showResult(){
 
 function startNawijanie(basketNumber){
 
-  const words = getBasketWords(basketNumber);
+  // Sprawdzenie, czy quiz dla tego dnia i koszyka został ukończony
+  const progress = getBasketProgress(selectedDay,basketNumber);
 
-  if(words.length === 0){
+  if(!progress || progress.completed !== true){
 
-    alert(`Koszyk ${basketNumber} nie ma jeszcze słówek.`);
+    alert(
+      `Najpierw wykonaj quiz „Sprawdź postęp” dla koszyka ${basketNumber} w dniu ${selectedDay}!`
+    );
 
     return;
+  }
 
+  // Pobranie wyłącznie słówek oznaczonych jako NIE ZNAM
+  const allBasketWords = getBasketWords(basketNumber);
+
+  const unknownWords = allBasketWords.filter(word =>
+    progress.answers[word.english] === false
+  );
+
+  // Jeśli wszystkie słówka są znane
+  if(unknownWords.length === 0){
+
+    alert("Nie musisz już nawijać, zaliczyłeś wszsytkie słówka w quizie, jesteś kozak 🚽");
+
+    return;
   }
 
   selectedNawijaBasket = basketNumber;
 
-  quizData = shuffleArray(words);
+  // Nawijanie otrzymuje tylko nieznane słówka
+  quizData = shuffleArray(unknownWords);
 
   document.getElementById("dayBaskets").classList.add("hidden");
-
   document.getElementById("nawijanie").classList.remove("hidden");
-
   document.getElementById("result").textContent = "";
 
   nawijaIndex = 0;
-
   nawijaActive = true;
-
   nawijaRunId++;
 
   startTimer();
 
   readNextWord(nawijaRunId);
-
 }
 
 // =====================================
@@ -935,34 +747,25 @@ function readNextWord(runId){
   if(!nawijaActive || runId !== nawijaRunId) return;
 
   if(nawijaIndex >= quizData.length){
-
     nawijaIndex = 0;
-
   }
 
   const q = quizData[nawijaIndex];
 
   document.getElementById("nawijanieEnglish").textContent = q.english;
-
   document.getElementById("nawijaniePolish").textContent = q.polish;
 
   document.getElementById("nawijanieStatus").textContent =
     `Dzień ${selectedDay} | Koszyk ${selectedNawijaBasket} | Słuchaj i powtarzaj! 🔊`;
 
   const englishSpeech = new SpeechSynthesisUtterance(q.english);
-
   englishSpeech.lang = "en-US";
-
   englishSpeech.rate = 1;
-
   englishSpeech.pitch = 1;
 
   const polishSpeech = new SpeechSynthesisUtterance(q.polish);
-
   polishSpeech.lang = "pl-PL";
-
   polishSpeech.rate = 1;
-
   polishSpeech.pitch = 1;
 
   englishSpeech.onend = function(){
@@ -976,7 +779,6 @@ function readNextWord(runId){
       window.speechSynthesis.speak(polishSpeech);
 
     },245);
-
   };
 
   polishSpeech.onend = function(){
@@ -986,17 +788,12 @@ function readNextWord(runId){
     nawijaIndex++;
 
     setTimeout(()=>{
-
       readNextWord(runId);
-
     },490);
-
   };
 
   window.speechSynthesis.cancel();
-
   window.speechSynthesis.speak(englishSpeech);
-
 }
 
 // =====================================
@@ -1006,7 +803,6 @@ function readNextWord(runId){
 function stopNawijanie(){
 
   nawijaActive = false;
-
   nawijaRunId++;
 
   stopTimer();
@@ -1014,9 +810,7 @@ function stopNawijanie(){
   window.speechSynthesis.cancel();
 
   document.getElementById("nawijanie").classList.add("hidden");
-
   document.getElementById("dayBaskets").classList.remove("hidden");
-
 }
 
 // =====================================
