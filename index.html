@@ -14,8 +14,6 @@
 
 :root{
 
-  /* PRZYCISKI KOSZYKÓW – KOMPUTER */
-
   --basket-button-width:150px;
   --basket-button-height:56px;
 
@@ -25,15 +23,11 @@
   --basket-button-gap-horizontal:4px;
   --basket-button-gap-vertical:12px;
 
-  --basket-button-font-size:9px;
-
-  /* ETYKIETY KOSZYKÓW */
+  --basket-button-font-size:15px;
 
   --basket-label-width:75px;
   --basket-label-distance:165px;
   --basket-label-font-size:10px;
-
-  /* PRZYCISKI STANDARDOWE */
 
   --button-width:220px;
   --button-height:48px;
@@ -75,7 +69,14 @@ h1{
 /* PRZESUNIĘCIE PANELU KOSZYKÓW W GÓRĘ */
 
 #dayBaskets{
-  transform:translateY(-25px);
+  transform:translateY(-45px);
+}
+
+/* PRZESUNIĘCIE PRZYCISKU POWRÓT W GÓRĘ */
+
+#basketsBackBtn{
+  margin-top:0;
+  transform:translateY(-12px);
 }
 
 .question{
@@ -296,26 +297,16 @@ select{
 
   :root{
 
-    /* WYMIARY PRZYCISKÓW */
-
     --basket-button-width:140px;
     --basket-button-height:52px;
-
-    /* PADDING */
 
     --basket-button-padding-vertical:1px;
     --basket-button-padding-horizontal:2px;
 
-    /* ODSTĘPY */
-
     --basket-button-gap-horizontal:4px;
     --basket-button-gap-vertical:10px;
 
-    /* TEKST */
-
-    --basket-button-font-size:8px;
-
-    /* ETYKIETY */
+    --basket-button-font-size:13px;
 
     --basket-label-width:70px;
     --basket-label-distance:155px;
@@ -625,8 +616,6 @@ function showDayBaskets(){
 
     row.className = "basket-row";
 
-    // NAZWA KOSZYKA I KOMENTARZ
-
     const label = document.createElement("div");
 
     label.className = "basket-label";
@@ -645,8 +634,6 @@ function showDayBaskets(){
 
     label.appendChild(comment);
 
-    // PRZYCISK SPRAWDŹ POSTĘP
-
     const progressButton = document.createElement("button");
 
     progressButton.id = "checkProgressBtn";
@@ -658,8 +645,6 @@ function showDayBaskets(){
       startQuiz(basketNumber);
 
     });
-
-    // PRZYCISK NAWIJANIE
 
     const nawijaButton = document.createElement("button");
 
