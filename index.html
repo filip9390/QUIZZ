@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -95,6 +96,12 @@ button:hover{background:#777;}
 }
 
 #nawijanieStatus{
+  font-size:16px;
+  color:#aaa;
+  margin-bottom:20px;
+}
+
+#quizStatus{
   font-size:16px;
   color:#aaa;
   margin-bottom:20px;
@@ -215,6 +222,7 @@ select{
 
 <div id="quiz" class="hidden">
   <div class="question" id="question"></div>
+  <div id="quizStatus"></div>
   <button id="pronunciationBtn">🔊 Wymowa</button>
   <button id="showTranslationBtn">Tłumacz</button>
   <div id="translation" class="translation hidden"></div>
@@ -2042,6 +2050,7 @@ let allQuestions = [
 {english:"obsolescence",polish:"starzenie się / dezaktualizacja"},
 {english:"chromatic",polish:"chromatyczny"},
 {english:"windmills",polish:"wiatraki"}
+
 ];
 
 // =====================================
@@ -2099,19 +2108,6 @@ let currentQuizAnswers = {};
 // =====================================
 // ZAPIS WYNIKÓW QUIZÓW
 // =====================================
-
-// Struktura:
-// {
-//   "1": {
-//     "1": {
-//       completed: true,
-//       answers: {
-//         "would": true,
-//         "into": false
-//       }
-//     }
-//   }
-// }
 
 const STORAGE_KEY = "srsAppQuizProgress";
 
@@ -2306,12 +2302,15 @@ function startQuiz(basketNumber){
   correctAnswers = 0;
   answeredQuestions = 0;
 
-  // Nowy zestaw odpowiedzi dla tego podejścia do quizu
   currentQuizAnswers = {};
 
   document.getElementById("dayBaskets").classList.add("hidden");
   document.getElementById("quiz").classList.remove("hidden");
   document.getElementById("result").textContent = "";
+
+  // INFORMACJA O AKTUALNYM DNIU I KOSZYKU
+  document.getElementById("quizStatus").textContent =
+    `Dzień ${selectedDay} | Koszyk ${selectedBasketStart} | Sprawdź postęp`;
 
   showQuestion();
 }
@@ -2354,7 +2353,6 @@ function answerQuestion(known){
 
   const currentWord = quizData[currentQuestion];
 
-  // Zapamiętanie odpowiedzi dla konkretnego słówka
   currentQuizAnswers[currentWord.english] = known;
 
   answeredQuestions++;
@@ -2398,7 +2396,6 @@ function quizBack(){
 
 function showResult(){
 
-  // Zapis wyników dopiero po ukończeniu całego quizu
   saveCompletedQuiz();
 
   document.getElementById("quiz").classList.add("hidden");
@@ -2433,8 +2430,6 @@ function showResult(){
     correctAnswers = 0;
     answeredQuestions = 0;
 
-    // Powtórzenie rozpoczyna nowe podejście.
-    // Wyniki zostaną zaktualizowane po ukończeniu quizu.
     currentQuizAnswers = {};
 
     result.textContent = "";
@@ -2471,7 +2466,6 @@ function showResult(){
 
 function startNawijanie(basketNumber){
 
-  // Sprawdzenie, czy quiz dla tego dnia i koszyka został ukończony
   const progress = getBasketProgress(selectedDay,basketNumber);
 
   if(!progress || progress.completed !== true){
@@ -2483,14 +2477,12 @@ function startNawijanie(basketNumber){
     return;
   }
 
-  // Pobranie wyłącznie słówek oznaczonych jako NIE ZNAM
   const allBasketWords = getBasketWords(basketNumber);
 
   const unknownWords = allBasketWords.filter(word =>
     progress.answers[word.english] === false
   );
 
-  // Jeśli wszystkie słówka są znane
   if(unknownWords.length === 0){
 
     alert("Nie musisz już nawijać, zaliczyłeś wszystkie słówka w quizie, jesteś kozak 🚽");
@@ -2500,7 +2492,6 @@ function startNawijanie(basketNumber){
 
   selectedNawijaBasket = basketNumber;
 
-  // Nawijanie otrzymuje tylko nieznane słówka
   quizData = shuffleArray(unknownWords);
 
   document.getElementById("dayBaskets").classList.add("hidden");
