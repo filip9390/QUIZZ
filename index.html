@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -248,6 +247,9 @@ select{
 // =====================================
 // SŁOWNIK SŁÓWEK
 // =====================================
+
+// W TYM MIEJSCU WKLEJ SWOJĄ DOTYCHCZASOWĄ
+// LISTĘ allQuestions — bez żadnych zmian.
 
 let allQuestions = [
 {english:"would",polish:"by"},
@@ -2050,7 +2052,6 @@ let allQuestions = [
 {english:"obsolescence",polish:"starzenie się / dezaktualizacja"},
 {english:"chromatic",polish:"chromatyczny"},
 {english:"windmills",polish:"wiatraki"}
-
 ];
 
 // =====================================
@@ -2058,17 +2059,13 @@ let allQuestions = [
 // =====================================
 
 const planNauki = {};
-const odstepy = [0,2,4,8,16,32,64,128,256];
+const odstepy = [0,2,4,8,16,32,64,128];
 
 for(let day=1;day<=360;day++){
   planNauki[day] = odstepy
     .map(offset => day-offset)
     .filter(number => number > 0);
 }
-
-// =====================================
-// KOMENTARZE KOSZYKÓW
-// =====================================
 
 const komentarzeKoszykow = [
   "Nauka",
@@ -2078,8 +2075,7 @@ const komentarzeKoszykow = [
   "+16 dni",
   "+32 dni",
   "+64 dni",
-  "+128 dni",
-  "+256 dni"
+  "+128 dni"
 ];
 
 // =====================================
@@ -2095,6 +2091,8 @@ let selectedBasketStart = 0;
 let selectedDay = null;
 let selectedNawijaBasket = null;
 
+let currentQuizIsWholeDay = false;
+
 let nawijaIndex = 0;
 let nawijaActive = false;
 let nawijaRunId = 0;
@@ -2102,7 +2100,6 @@ let nawijaRunId = 0;
 let timerInterval = null;
 let timerStart = 0;
 
-// Tymczasowe odpowiedzi z aktualnego quizu
 let currentQuizAnswers = {};
 
 // =====================================
@@ -2137,16 +2134,50 @@ function getBasketProgress(day,basketNumber){
 }
 
 function saveCompletedQuiz(){
-  if(!selectedDay || !selectedBasketStart) return;
+
+  if(!selectedDay) return;
 
   if(!quizProgress[String(selectedDay)]){
     quizProgress[String(selectedDay)] = {};
   }
 
-  quizProgress[String(selectedDay)][String(selectedBasketStart)] = {
-    completed:true,
-    answers:{...currentQuizAnswers}
-  };
+  if(currentQuizIsWholeDay){
+
+    const baskets = planNauki[selectedDay] || [];
+
+    baskets.forEach(basketNumber=>{
+
+      const basketAnswers = {};
+
+      getBasketWords(basketNumber).forEach(word=>{
+
+        if(Object.prototype.hasOwnProperty.call(
+          currentQuizAnswers,
+          word.english
+        )){
+          basketAnswers[word.english] =
+            currentQuizAnswers[word.english];
+        }
+
+      });
+
+      quizProgress[String(selectedDay)][String(basketNumber)] = {
+        completed:true,
+        answers:basketAnswers
+      };
+
+    });
+
+  }else{
+
+    if(!selectedBasketStart) return;
+
+    quizProgress[String(selectedDay)][String(selectedBasketStart)] = {
+      completed:true,
+      answers:{...currentQuizAnswers}
+    };
+
+  }
 
   saveQuizProgress();
 }
@@ -2160,6 +2191,17 @@ const WORDS_PER_BASKET = 5;
 function getBasketWords(basketNumber){
   const start = (basketNumber - 1) * WORDS_PER_BASKET;
   return allQuestions.slice(start,start+WORDS_PER_BASKET);
+}
+
+function getDayWords(){
+  const baskets = planNauki[selectedDay] || [];
+
+  return baskets.flatMap(basketNumber =>
+    getBasketWords(basketNumber).map(word => ({
+      ...word,
+      basketNumber
+    }))
+  );
 }
 
 function getTotalBaskets(){
@@ -2217,6 +2259,7 @@ function createDays(){
 // =====================================
 
 function showDayBaskets(){
+
   const day = document.getElementById("dayList").value;
 
   if(day === ""){
@@ -2256,7 +2299,6 @@ function showDayBaskets(){
     label.appendChild(comment);
 
     const progressButton = document.createElement("button");
-    progressButton.id = "checkProgressBtn";
     progressButton.textContent = "Sprawdź postęp";
 
     progressButton.addEventListener("click",()=>{
@@ -2276,6 +2318,38 @@ function showDayBaskets(){
 
     container.appendChild(row);
   });
+
+  // PRZYCISKI DLA CAŁEGO DNIA — NA SAMYM DOLE
+
+  const dayRow = document.createElement("div");
+  dayRow.className = "basket-row";
+
+  const dayLabel = document.createElement("div");
+  dayLabel.className = "basket-label";
+
+  const dayName = document.createElement("span");
+  dayName.textContent = "Wszystkie";
+
+  const dayComment = document.createElement("span");
+  dayComment.className = "basket-comment";
+  dayComment.textContent = "Wszystkie koszyki";
+
+  dayLabel.appendChild(dayName);
+  dayLabel.appendChild(dayComment);
+
+  const dayProgressButton = document.createElement("button");
+  dayProgressButton.textContent = "Sprawdź postęp";
+  dayProgressButton.addEventListener("click",startDayQuiz);
+
+  const dayNawijaButton = document.createElement("button");
+  dayNawijaButton.textContent = "Nawijaj";
+  dayNawijaButton.addEventListener("click",startDayNawijanie);
+
+  dayRow.appendChild(dayLabel);
+  dayRow.appendChild(dayProgressButton);
+  dayRow.appendChild(dayNawijaButton);
+
+  container.appendChild(dayRow);
 }
 
 function backToDays(){
@@ -2284,11 +2358,12 @@ function backToDays(){
 }
 
 // =====================================
-// QUIZ - SPRAWDŹ POSTĘP
+// QUIZ DLA POJEDYNCZEGO KOSZYKA
 // =====================================
 
 function startQuiz(basketNumber){
 
+  currentQuizIsWholeDay = false;
   selectedBasketStart = basketNumber;
 
   quizData = shuffleArray(getBasketWords(selectedBasketStart));
@@ -2301,22 +2376,59 @@ function startQuiz(basketNumber){
   currentQuestion = 0;
   correctAnswers = 0;
   answeredQuestions = 0;
-
   currentQuizAnswers = {};
 
   document.getElementById("dayBaskets").classList.add("hidden");
   document.getElementById("quiz").classList.remove("hidden");
   document.getElementById("result").textContent = "";
 
-  // INFORMACJA O AKTUALNYM DNIU I KOSZYKU
   document.getElementById("quizStatus").textContent =
     `Dzień ${selectedDay} | Koszyk ${selectedBasketStart} | Sprawdź postęp`;
 
   showQuestion();
 }
 
+// =====================================
+// QUIZ DLA CAŁEGO DNIA
+// =====================================
+
+function startDayQuiz(){
+
+  currentQuizIsWholeDay = true;
+  selectedBasketStart = 0;
+
+  quizData = shuffleArray(getDayWords());
+
+  if(quizData.length === 0){
+    alert("Brak słówek w tym dniu");
+    return;
+  }
+
+  currentQuestion = 0;
+  correctAnswers = 0;
+  answeredQuestions = 0;
+  currentQuizAnswers = {};
+
+  document.getElementById("dayBaskets").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  document.getElementById("result").textContent = "";
+
+  document.getElementById("quizStatus").textContent =
+    `Dzień ${selectedDay} | Wszystkie koszyki | Sprawdź postęp`;
+
+  showQuestion();
+}
+
 function showQuestion(){
+
   const q = quizData[currentQuestion];
+
+  const quizModeLabel = currentQuizIsWholeDay
+    ? "Wszystkie koszyki"
+    : `Koszyk ${selectedBasketStart}`;
+
+  document.getElementById("quizStatus").textContent =
+    `Dzień ${selectedDay} | ${quizModeLabel} | Sprawdź postęp | ${currentQuestion + 1} z ${quizData.length} słówek`;
 
   document.getElementById("question").textContent = q.english;
   document.getElementById("translation").textContent = q.polish;
@@ -2328,6 +2440,7 @@ function showQuestion(){
 }
 
 function pronounceWord(){
+
   const word = quizData[currentQuestion].english;
 
   window.speechSynthesis.cancel();
@@ -2408,10 +2521,13 @@ function showResult(){
   result.textContent = "";
 
   const heading = document.createElement("div");
-  heading.textContent = "Koniec koszyka!";
+  heading.textContent = currentQuizIsWholeDay
+    ? "Koniec quizu z całego dnia!"
+    : "Koniec koszyka!";
 
   const score = document.createElement("p");
-  score.textContent = `Poprawne odpowiedzi: ${percentage}%`;
+  score.textContent =
+    `Wynik łączny: ${percentage}% (${correctAnswers}/${answeredQuestions} poprawnych odpowiedzi)`;
 
   const known = document.createElement("p");
   known.textContent = `Znam: ${correctAnswers}`;
@@ -2419,17 +2535,55 @@ function showResult(){
   const unknown = document.createElement("p");
   unknown.textContent = `Nie znam: ${answeredQuestions-correctAnswers}`;
 
+  result.appendChild(heading);
+  result.appendChild(score);
+
+  // Przy quizie całego dnia pokazujemy również wynik każdego koszyka.
+  if(currentQuizIsWholeDay){
+
+    const basketsHeading = document.createElement("h3");
+    basketsHeading.textContent = "Wyniki poszczególnych koszyków:";
+    result.appendChild(basketsHeading);
+
+    const baskets = (planNauki[selectedDay] || [])
+      .filter(basketNumber => getBasketWords(basketNumber).length > 0);
+
+    baskets.forEach(basketNumber => {
+
+      const words = getBasketWords(basketNumber);
+      const basketCorrect = words.filter(word =>
+        currentQuizAnswers[word.english] === true
+      ).length;
+
+      const basketPercentage = words.length > 0
+        ? Math.round((basketCorrect / words.length) * 100)
+        : 0;
+
+      const basketResult = document.createElement("p");
+      basketResult.textContent =
+        `Koszyk ${basketNumber}: ${basketPercentage}% (${basketCorrect}/${words.length})`;
+
+      result.appendChild(basketResult);
+    });
+  }
+
+  result.appendChild(known);
+  result.appendChild(unknown);
+
   const repeatButton = document.createElement("button");
   repeatButton.textContent = "Powtórz quiz";
 
   repeatButton.addEventListener("click",()=>{
 
-    quizData = shuffleArray(getBasketWords(selectedBasketStart));
+    quizData = shuffleArray(
+      currentQuizIsWholeDay
+        ? getDayWords()
+        : getBasketWords(selectedBasketStart)
+    );
 
     currentQuestion = 0;
     correctAnswers = 0;
     answeredQuestions = 0;
-
     currentQuizAnswers = {};
 
     result.textContent = "";
@@ -2452,16 +2606,12 @@ function showResult(){
     document.getElementById("dayBaskets").classList.remove("hidden");
   });
 
-  result.appendChild(heading);
-  result.appendChild(score);
-  result.appendChild(known);
-  result.appendChild(unknown);
   result.appendChild(repeatButton);
   result.appendChild(backButton);
 }
 
 // =====================================
-// NAWIJANIE
+// NAWIJANIE POJEDYNCZEGO KOSZYKA
 // =====================================
 
 function startNawijanie(basketNumber){
@@ -2508,6 +2658,61 @@ function startNawijanie(basketNumber){
 }
 
 // =====================================
+// NAWIJANIE CAŁEGO DNIA
+// =====================================
+
+function startDayNawijanie(){
+
+  const baskets = planNauki[selectedDay] || [];
+  let unknownWords = [];
+
+  for(const basketNumber of baskets){
+
+    const progress = getBasketProgress(selectedDay,basketNumber);
+
+    if(!progress || progress.completed !== true){
+
+      alert(
+        `Najpierw wykonaj quiz dla wszystkich koszyków! Brakuje quizu dla koszyka ${basketNumber}.`
+      );
+
+      return;
+    }
+
+    const words = getBasketWords(basketNumber);
+
+    const unknown = words.filter(word =>
+      progress.answers[word.english] === false
+    );
+
+    unknownWords.push(...unknown);
+  }
+
+  if(unknownWords.length === 0){
+
+    alert("Gratulacje! Znasz wszystkie słówka z tego dnia! 🚀");
+
+    return;
+  }
+
+  selectedNawijaBasket = "Wszystkie";
+
+  quizData = shuffleArray(unknownWords);
+
+  document.getElementById("dayBaskets").classList.add("hidden");
+  document.getElementById("nawijanie").classList.remove("hidden");
+  document.getElementById("result").textContent = "";
+
+  nawijaIndex = 0;
+  nawijaActive = true;
+  nawijaRunId++;
+
+  startTimer();
+
+  readNextWord(nawijaRunId);
+}
+
+// =====================================
 // ODCZYTYWANIE SŁÓWEK
 // =====================================
 
@@ -2525,7 +2730,11 @@ function readNextWord(runId){
   document.getElementById("nawijaniePolish").textContent = q.polish;
 
   document.getElementById("nawijanieStatus").textContent =
-    `Dzień ${selectedDay} | Koszyk ${selectedNawijaBasket} | Słuchaj i powtarzaj! 🔊`;
+    `Dzień ${selectedDay} | ${
+      selectedNawijaBasket === "Wszystkie"
+        ? "Wszystkie koszyki"
+        : "Koszyk " + selectedNawijaBasket
+    } | ${nawijaIndex + 1} z ${quizData.length} słówek | Słuchaj i powtarzaj! 🔊`;
 
   const englishSpeech = new SpeechSynthesisUtterance(q.english);
   englishSpeech.lang = "en-US";
